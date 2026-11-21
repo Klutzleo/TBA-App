@@ -15,7 +15,7 @@ uniqueness: first-mover
 viral_potential: medium
 mvp_distance: days
 waiting_on: jason                # jason / claude / external / none
-decision: "What to build next. Candidates: launch the Discord mirror (built, not announced); Tools for Being Awesome (kids) mode; vehicle systems inside Combos; LBA Stage 0.5 (designed, deliberately paused since Oct 1). Also two small things only Jason can do: check the first unattended nightly backup after 10:17 UTC on 2026-11-20, and click through the new admin screens once."
+decision: "What to build next. Candidates: launch the Discord mirror (built, not announced); Tools for Being Awesome (kids) mode; vehicle systems inside Combos; LBA Stage 0.5 (designed, deliberately paused since Oct 1); a "Looking for a Story Weaver" board where players post and others press I am in (designed 2026-11-20, see docs/lfg-board-plan.md). Also two small things only Jason can do: check the first unattended nightly backup after 10:17 UTC on 2026-11-20, and click through the new admin screens once."
 if_go: "Claude starts whichever one Jason picks on its own branch with tests, shipped separately, and checks it on a real local Postgres before asking to push."
 status_verified: "2026-11-19 against the code and git log. pytest 599 passed, 5 skipped. A real-server run on local Postgres passed 40 checks (reports, inbox, suspension, messaging, security feed, status). Admin center A to F is deployed to prod and answers correctly (health 200; admin routes 401 without a login; Jason confirmed the Admin link and the Status tab). Not run: the report and message screens in a real browser."
 ---
