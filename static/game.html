@@ -2226,6 +2226,10 @@
     }
     .init-slim.active-turn { border-style: solid; border-color: var(--accent-primary); background: rgba(212,175,55,0.07); }
     .init-slim.waiting { opacity: 0.6; }
+    /* An NPC at 0 DP: dimmed and struck through so the Story Weaver sees at a glance who is down */
+    .init-slim.is-down { opacity: 0.55; }
+    .init-slim.is-down .is-nm { text-decoration: line-through; }
+    .init-slim .is-tag.down { color: #f87171; border-color: rgba(248,113,113,0.5); }
     .init-slim .is-name { min-width: 0; display: flex; align-items: baseline; gap: 6px; flex-wrap: wrap; color: var(--text-secondary); font-weight: 600; font-size: 0.86rem; }
     .init-slim .is-tag { font-size: 0.6rem; font-weight: 700; letter-spacing: 0.06em; color: var(--text-muted); border: 1px solid var(--border-color); border-radius: 4px; padding: 0 5px; }
     .init-slim .is-dp { flex-basis: 100%; display: flex; align-items: center; gap: 6px; margin-top: 2px; }
@@ -10160,8 +10164,12 @@
     function buildSlimRow(roll, idx) {
       const isActive = idx === currentTurnIndex;
       const row = document.createElement('div');
-      row.className = 'init-slim' + (isActive ? ' active-turn' : '') + (roll.waiting ? ' waiting' : '');
       const npc = (campaignNPCs || []).find(n => n.name === roll.name);
+      // Down = an NPC at 0 DP. Story Weaver only, same as the DP bar (players are not shown this row's DP).
+      const liveNpc = roll.character_id ? (campaignNPCs || []).find(n => String(n.id) === String(roll.character_id)) : null;
+      const npcDp = liveNpc ? liveNpc.dp : roll.dp;
+      const isDown = isSW() && !roll.is_summon && npcDp != null && npcDp <= 0;
+      row.className = 'init-slim' + (isActive ? ' active-turn' : '') + (roll.waiting ? ' waiting' : '') + (isDown ? ' is-down' : '');
       const chip = _chipHtml(roll.is_silent ? '?' : (roll.roll ?? '?'), {
         color: roll.is_summon ? '#d4af37' : (npc && npc.chat_color), portrait: npc && npc.portrait_url, dashed: true,
       });
@@ -10186,8 +10194,8 @@
       }
       row.innerHTML = `
         ${chip}
-        <span class="is-name">${escHtml(roll.name)}
-          <span class="is-tag">${roll.is_summon ? 'SUMMON' : (npc && npc.is_swarm ? 'SWARM' : 'NPC')}</span>
+        <span class="is-name"><span class="is-nm">${escHtml(roll.name)}</span>
+          ${isDown ? '<span class="is-tag down">DOWN</span>' : `<span class="is-tag">${roll.is_summon ? 'SUMMON' : (npc && npc.is_swarm ? 'SWARM' : 'NPC')}</span>`}
           ${roll.is_silent ? '<i data-lucide="eye" title="Roll hidden from players" style="width:11px;height:11px;color:var(--text-muted);"></i>' : ''}
           ${isActive ? '<span class="pill pill-now">Now</span>' : ''}
           ${roll.waiting ? '<span class="is-sub">waiting…</span>' : ''}
