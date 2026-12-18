@@ -13919,6 +13919,7 @@
             }
 
             if (data.type === 'combat_event') {
+              if (userRole === 'SW') refreshNpcDpBars();
               renderCombatEvent(data);
               playDiceSound();
               if (data.calling_triggered && data.character_id) {
@@ -13927,6 +13928,7 @@
                   data.defender_ip, data.defender_sp, data.defender_edge, data.defender_times_called);
               }
             } else if (data.type === 'spell_cast') {
+              if (userRole === 'SW') refreshNpcDpBars();   // spells hurt NPCs too; keep their sidebar bars current
               renderSpellCast(data);
               playDiceSound();
               if (data.calling_triggered && data.character_id) {
@@ -14894,6 +14896,7 @@
 
             } else if (data.type === 'ability_cast') {
               // Ability/spell/technique cast result
+              if (userRole === 'SW') refreshNpcDpBars();   // an NPC may have been hit or healed
               const container = buildAbilityCastCard(data, fmtNow(), data.message_id);
 
               storeAndDisplayMessage(container, data);
